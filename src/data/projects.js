@@ -1,5 +1,3 @@
-
-
 export const CATEGORIES = [
   "ALL",
   "GAME DEVELOPMENT",
@@ -8,9 +6,8 @@ export const CATEGORIES = [
 ];
 
 export const projects = [
-
   // =======================================================
-  // 01 — SCHOOL LOCKER
+  // 01 — A.A.S.Y.S
   // =======================================================
 
   {
@@ -50,23 +47,15 @@ export const projects = [
     // IMAGES
     // =====================================================
 
-    heroImage:
-      "src/Assets/images/AASYS.webp",
+    heroImage: "/images/AASYS.webp",
 
-    wireframeImage:
-      "/images/projects/school-locker/wireframe.webp",
-
-    topologyImage:
-      "/images/projects/school-locker/topology.webp",
-
-    engineImage:
-      "/images/projects/school-locker/unity.webp",
+    wireframeImage: "/images/projects/school-locker/wireframe.webp",
+    topologyImage: "/images/projects/school-locker/topology.webp",
+    engineImage: "/images/projects/school-locker/unity.webp",
 
     // Optional 3D model
-    model:
-      "/models/school-locker.glb",
+    model: "/models/school-locker.glb",
   },
-
 
   // =======================================================
   // 02 — FLOWSTATE
@@ -94,20 +83,18 @@ export const projects = [
       "Visual Studio",
       "Blender",
       "GitHub",
-      "Figma"
+      "Figma",
     ],
 
     overview:
       "A short horror game about a college student who accidentally falls asleep inside a university building on the night of Jumat Kliwon.",
 
     contribution: [
-  "3D modeling dan hard-surface asset creation.",
-  "Topology refinement dan optimization.",
-  "Asset integration ke Unity.",
-  "Debugging dan technical implementation.",
-],
-      
-      
+      "3D modeling dan hard-surface asset creation.",
+      "Topology refinement dan optimization.",
+      "Asset integration ke Unity.",
+      "Debugging dan technical implementation.",
+    ],
 
     process:
       "Prototyped dash timing windows first, then layered a chain-scoring system and feedback on top once the core movement felt right.",
@@ -119,14 +106,10 @@ export const projects = [
     // IMAGES
     // =====================================================
 
-    heroImage:
-      "src/Assets/images/babukturoname.webp",
+    heroImage: "/images/babukturoname.webp",
 
-    systemsImage:
-      "/images/projects/flowstate/systems.webp",
-
-    gameplayImage:
-      "/images/projects/flowstate/gameplay.webp",
+    systemsImage: "/images/projects/flowstate/systems.webp",
+    gameplayImage: "/images/projects/flowstate/gameplay.webp",
 
     // =====================================================
     // CODE
@@ -153,11 +136,9 @@ export const projects = [
     }
 }`,
 
-    model:
-      "/models/aura-burst-shader.glb",
+    model: "/models/aura-burst-shader.glb",
   },
 ];
-
 
 // =========================================================
 // FIND PROJECT
@@ -165,4 +146,3 @@ export const projects = [
 
 export const getProjectBySlug = (slug) =>
   projects.find((project) => project.slug === slug);
-
