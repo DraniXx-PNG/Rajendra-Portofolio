@@ -1,0 +1,1897 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* =========================================================
+   FONT SYSTEM
+========================================================= */
+
+:root {
+  --font-display: "Rajdhani", sans-serif;
+  --font-body: "Sora", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+:root {
+  color-scheme: dark;
+
+  --pink: #ff006f;
+  --pink-soft: rgba(255, 0, 111, 0.35);
+  --pink-dim: rgba(255, 0, 111, 0.12);
+
+  --white-dim: rgba(255, 255, 255, 0.08);
+
+  /* Limbus-like UI tones */
+  --frame-white: rgba(235, 235, 235, 0.72);
+  --frame-gray: rgba(180, 180, 180, 0.32);
+  --frame-dark: rgba(0, 0, 0, 0.78);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+
+  width: 100%;
+  min-height: 100%;
+
+  background: #050505;
+  color: #f2f2f2;
+
+  overflow-x: hidden;
+}
+
+html {
+  background: #050505;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+
+  letter-spacing: -0.01em;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
+}
+
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
+::selection {
+  background: var(--pink);
+  color: #050505;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pink);
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+
+/*
+  RAJDHANI
+  Digunakan untuk:
+  - Heading
+  - Judul project
+  - Angka besar
+  - Display text
+*/
+
+.font-display {
+  font-family: var(--font-display);
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: -0.025em;
+
+  line-height: 0.9;
+}
+
+
+/*
+  SORA
+  Digunakan untuk:
+  - Body
+  - Description
+  - Paragraph
+  - UI biasa
+*/
+
+.font-body {
+  font-family: var(--font-body);
+
+  font-weight: 400;
+
+  letter-spacing: -0.01em;
+}
+
+
+/*
+  JETBRAINS MONO
+  Digunakan untuk:
+  - Label
+  - Category
+  - Metadata
+  - Technical information
+*/
+
+.font-mono-label {
+  font-family: var(--font-mono);
+
+  font-weight: 400;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   PROFILE UI PRIMITIVES
+========================================================= */
+
+.panel {
+  background: #090909;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hairline {
+  height: 1px;
+
+  width: 100%;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+
+  font-weight: 500;
+
+  letter-spacing: 0.22em;
+
+  text-transform: uppercase;
+
+  font-size: 0.7rem;
+
+  color: var(--pink);
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.6em;
+}
+
+.section-label::before {
+  content: "";
+
+  width: 18px;
+
+  height: 1px;
+
+  background: var(--pink);
+
+  display: inline-block;
+}
+
+.ego-glow-text {
+  text-shadow:
+    0 0 30px rgba(255, 0, 111, 0.18);
+}
+
+.hover-line {
+  position: relative;
+}
+
+.hover-line::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  bottom: -4px;
+
+  height: 1px;
+
+  width: 0%;
+
+  background: var(--pink);
+
+  transition: width 0.3s ease;
+}
+
+.hover-line:hover::after {
+  width: 100%;
+}
+
+
+/* =========================================================
+   ATTRIBUTE BAR — SKILLS
+========================================================= */
+
+.attr-track {
+  display: flex;
+
+  gap: 4px;
+}
+
+.attr-seg {
+  flex: 1;
+
+  height: 6px;
+
+  background:
+    rgba(255, 255, 255, 0.08);
+}
+
+.attr-seg.filled {
+  background: var(--pink);
+}
+
+
+/* =========================================================
+   RESTRAINED EGO ATMOSPHERE
+========================================================= */
+
+.aura-wash {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(70px);
+
+  mix-blend-mode: screen;
+
+  will-change: transform;
+
+  animation:
+    aura-drift
+    24s
+    ease-in-out
+    infinite;
+}
+
+@keyframes aura-drift {
+  0% {
+    transform:
+      translate(0, 0)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate(2%, -3%)
+      scale(1.05);
+  }
+
+  100% {
+    transform:
+      translate(0, 0)
+      scale(1);
+  }
+}
+
+.diagonal-line {
+  position: absolute;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 0, 111, 0.35),
+      transparent
+    );
+}
+
+.floating-number {
+  position: absolute;
+
+  font-family: var(--font-display);
+
+  font-weight: 500;
+
+  color: transparent;
+
+  -webkit-text-stroke:
+    1px rgba(255, 255, 255, 0.06);
+
+  user-select: none;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   GRAIN
+========================================================= */
+
+.grain::after {
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 60;
+
+  opacity: 0.025;
+
+  mix-blend-mode: overlay;
+
+  background-image:
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzaXRlVGlsZXM9J3N0aXRjaCc+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+");
+}
+
+
+/* =========================================================
+   PROFILE FLOW ROOT
+========================================================= */
+
+.profile-flow {
+  position: relative;
+
+  width: 100%;
+
+  max-width: 480px;
+
+  isolation: isolate;
+
+  overflow: visible;
+}
+
+
+/* =========================================================
+   LIQUID AURA SYSTEM
+========================================================= */
+
+.liquid-flow {
+  position: absolute;
+
+  pointer-events: none;
+
+  border-radius: 50%;
+
+  mix-blend-mode: screen;
+
+  will-change: transform;
+
+  filter: blur(42px);
+}
+
+
+/* =========================================================
+   MAIN DIAGONAL WATER FLOW
+========================================================= */
+
+.liquid-flow-main {
+  width: 150%;
+
+  height: 42%;
+
+  left: -48%;
+
+  top: 15%;
+
+  background:
+    radial-gradient(
+      ellipse 72% 32% at 50% 50%,
+      rgba(255, 0, 111, 0.34) 0%,
+      rgba(255, 0, 111, 0.19) 30%,
+      rgba(255, 0, 111, 0.07) 54%,
+      transparent 78%
+    );
+
+  transform-origin: center;
+
+  animation:
+    liquid-main-flow
+    13s
+    cubic-bezier(.37, 0, .63, 1)
+    infinite;
+}
+
+@keyframes liquid-main-flow {
+  0%,
+  100% {
+    transform:
+      translate3d(-5%, 0, 0)
+      rotate(-18deg)
+      skewX(-10deg)
+      scale(1);
+  }
+
+  25% {
+    transform:
+      translate3d(3%, -4%, 0)
+      rotate(-11deg)
+      skewX(-3deg)
+      scale(1.08);
+  }
+
+  50% {
+    transform:
+      translate3d(10%, 4%, 0)
+      rotate(-22deg)
+      skewX(-14deg)
+      scale(.96);
+  }
+
+  75% {
+    transform:
+      translate3d(4%, -2%, 0)
+      rotate(-8deg)
+      skewX(4deg)
+      scale(1.06);
+  }
+}
+
+
+/* =========================================================
+   SECOND DIAGONAL CURRENT
+========================================================= */
+
+.liquid-flow-secondary {
+  width: 130%;
+
+  height: 34%;
+
+  right: -48%;
+
+  top: 5%;
+
+  background:
+    radial-gradient(
+      ellipse 68% 35% at 50% 50%,
+      rgba(255, 0, 111, 0.24),
+      rgba(157, 0, 255, 0.10) 38%,
+      transparent 76%
+    );
+
+  filter: blur(48px);
+
+  animation:
+    liquid-secondary-flow
+    16s
+    cubic-bezier(.37, 0, .63, 1)
+    infinite;
+}
+
+@keyframes liquid-secondary-flow {
+  0%,
+  100% {
+    transform:
+      translate3d(2%, -2%, 0)
+      rotate(18deg)
+      skewX(8deg)
+      scale(1);
+  }
+
+  25% {
+    transform:
+      translate3d(-5%, 4%, 0)
+      rotate(10deg)
+      skewX(-4deg)
+      scale(1.08);
+  }
+
+  50% {
+    transform:
+      translate3d(-12%, 8%, 0)
+      rotate(-4deg)
+      skewX(-10deg)
+      scale(1.14);
+  }
+
+  75% {
+    transform:
+      translate3d(-5%, 2%, 0)
+      rotate(11deg)
+      skewX(3deg)
+      scale(1.05);
+  }
+}
+
+
+/* =========================================================
+   LOWER DIAGONAL CURRENT
+========================================================= */
+
+.liquid-flow-soft {
+  width: 150%;
+
+  height: 30%;
+
+  left: -28%;
+
+  bottom: -7%;
+
+  background:
+    radial-gradient(
+      ellipse 70% 30%,
+      rgba(255, 0, 111, 0.20),
+      rgba(255, 0, 111, 0.06) 45%,
+      transparent 78%
+    );
+
+  filter: blur(52px);
+
+  animation:
+    liquid-lower-flow
+    15s
+    cubic-bezier(.37, 0, .63, 1)
+    infinite;
+}
+
+@keyframes liquid-lower-flow {
+  0%,
+  100% {
+    transform:
+      translate3d(-2%, 2%, 0)
+      rotate(-14deg)
+      scale(1);
+  }
+
+  30% {
+    transform:
+      translate3d(5%, -4%, 0)
+      rotate(-21deg)
+      scale(1.08);
+  }
+
+  60% {
+    transform:
+      translate3d(11%, -7%, 0)
+      rotate(-9deg)
+      scale(1.12);
+  }
+
+  80% {
+    transform:
+      translate3d(4%, -2%, 0)
+      rotate(-17deg)
+      scale(1.04);
+  }
+}
+
+
+/* =========================================================
+   PORTRAIT SHELL
+========================================================= */
+
+.portrait-shell {
+  position: relative;
+
+  width: 100%;
+
+  padding: 17px;
+
+  isolation: isolate;
+
+  overflow: visible;
+}
+
+
+/* =========================================================
+   PORTRAIT AURA
+========================================================= */
+
+.portrait-glow {
+  position: absolute;
+
+  inset: -20% -24%;
+
+  border-radius:
+    40% 60% 55% 45% /
+    30% 45% 55% 70%;
+
+  background:
+    radial-gradient(
+      ellipse 72% 28% at 45% 48%,
+      rgba(255, 0, 111, 0.25) 0%,
+      rgba(255, 0, 111, 0.13) 32%,
+      rgba(255, 0, 111, 0.05) 55%,
+      transparent 78%
+    );
+
+  filter: blur(38px);
+
+  z-index: -5;
+
+  pointer-events: none;
+
+  transform-origin: center;
+
+  animation:
+    portrait-water-aura
+    12s
+    cubic-bezier(.37, 0, .63, 1)
+    infinite;
+}
+
+@keyframes portrait-water-aura {
+  0%,
+  100% {
+    transform:
+      translate3d(-2%, 0, 0)
+      rotate(-15deg)
+      scale(1);
+  }
+
+  20% {
+    transform:
+      translate3d(2%, -3%, 0)
+      rotate(-9deg)
+      scale(1.05);
+  }
+
+  40% {
+    transform:
+      translate3d(6%, 2%, 0)
+      rotate(-19deg)
+      scale(.96);
+  }
+
+  60% {
+    transform:
+      translate3d(1%, 5%, 0)
+      rotate(-7deg)
+      scale(1.08);
+  }
+
+  80% {
+    transform:
+      translate3d(-4%, -2%, 0)
+      rotate(-13deg)
+      scale(1.02);
+  }
+}
+
+
+/* =========================================================
+   PORTRAIT — LIMBUS STYLE FRAME
+========================================================= */
+
+.profile-image {
+  --corner-size: 28px;
+
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 4 / 5;
+
+  overflow: hidden;
+
+  background: #080808;
+
+  z-index: 5;
+
+  isolation: isolate;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.85),
+    0 16px 50px rgba(0, 0, 0, 0.65);
+
+  transition:
+    border-color .4s ease,
+    box-shadow .4s ease;
+}
+
+
+/* =========================================================
+   OUTER ANGULAR FRAME
+========================================================= */
+
+.profile-image::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 7px;
+
+  z-index: 8;
+
+  pointer-events: none;
+
+  clip-path:
+    polygon(
+      0 0,
+      34px 0,
+      42px 7px,
+      calc(100% - 42px) 7px,
+      calc(100% - 34px) 0,
+      100% 0,
+
+      100% 34px,
+      calc(100% - 7px) 42px,
+
+      calc(100% - 7px) calc(100% - 42px),
+      100% calc(100% - 34px),
+
+      100% 100%,
+      calc(100% - 34px) 100%,
+      calc(100% - 42px) calc(100% - 7px),
+
+      42px calc(100% - 7px),
+      34px 100%,
+
+      0 100%,
+      0 calc(100% - 34px),
+      7px calc(100% - 42px),
+
+      7px 42px,
+      0 34px
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.28);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.045),
+      transparent 20%,
+      transparent 80%,
+      rgba(255, 0, 111, 0.045)
+    );
+
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.75);
+
+  transition:
+    border-color .4s ease;
+}
+
+
+/* =========================================================
+   INNER TECHNICAL LINES
+========================================================= */
+
+.profile-image {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 10px,
+      rgba(255, 255, 255, 0.025) 10px,
+      rgba(255, 255, 255, 0.025) 11px,
+      transparent 11px
+    ),
+    #080808;
+}
+
+
+/* =========================================================
+   MOVING FRAME HIGHLIGHT
+========================================================= */
+
+.profile-image::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -40% -80%;
+
+  z-index: 9;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      115deg,
+      transparent 42%,
+      rgba(255, 0, 111, 0.00) 46%,
+      rgba(255, 0, 111, 0.10) 49%,
+      rgba(255, 255, 255, 0.18) 50%,
+      rgba(255, 0, 111, 0.08) 51%,
+      transparent 55%
+    );
+
+  filter: blur(3px);
+
+  mix-blend-mode: screen;
+
+  opacity: .35;
+
+  animation:
+    portrait-frame-sweep
+    9s
+    cubic-bezier(.37, 0, .63, 1)
+    infinite;
+}
+
+@keyframes portrait-frame-sweep {
+  0% {
+    transform:
+      translate3d(-48%, 0, 0)
+      rotate(-8deg);
+
+    opacity: 0;
+  }
+
+  18% {
+    opacity: .18;
+  }
+
+  50% {
+    opacity: .30;
+  }
+
+  68% {
+    opacity: .08;
+  }
+
+  100% {
+    transform:
+      translate3d(48%, 0, 0)
+      rotate(-8deg);
+
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   LIMBUS CORNER ACCENTS
+========================================================= */
+
+.profile-image .frame-corner-tl,
+.profile-image .frame-corner-tr,
+.profile-image .frame-corner-bl,
+.profile-image .frame-corner-br {
+  position: absolute;
+
+  width: var(--corner-size);
+
+  height: var(--corner-size);
+
+  z-index: 12;
+
+  pointer-events: none;
+
+  filter: none;
+
+  opacity: .9;
+}
+
+
+/* =========================================================
+   TOP LEFT
+========================================================= */
+
+.frame-corner-tl {
+  top: 0;
+
+  left: 0;
+
+  border-top: 2px solid var(--pink);
+
+  border-left: 2px solid var(--pink);
+
+  clip-path:
+    polygon(
+      0 0,
+      100% 0,
+      100% 2px,
+      7px 2px,
+      2px 7px,
+      2px 100%,
+      0 100%
+    );
+}
+
+
+/* =========================================================
+   TOP RIGHT
+========================================================= */
+
+.frame-corner-tr {
+  top: 0;
+
+  right: 0;
+
+  border-top: 1px solid rgba(255, 255, 255, .55);
+
+  border-right: 2px solid var(--pink);
+
+  clip-path:
+    polygon(
+      0 0,
+      100% 0,
+      100% 100%,
+      calc(100% - 2px) 100%,
+      calc(100% - 2px) 7px,
+      calc(100% - 7px) 2px,
+      0 2px
+    );
+}
+
+
+/* =========================================================
+   BOTTOM LEFT
+========================================================= */
+
+.frame-corner-bl {
+  bottom: 0;
+
+  left: 0;
+
+  border-bottom: 2px solid var(--pink);
+
+  border-left: 1px solid rgba(255, 255, 255, .45);
+
+  clip-path:
+    polygon(
+      0 0,
+      2px 0,
+      2px calc(100% - 7px),
+      7px calc(100% - 2px),
+      100% calc(100% - 2px),
+      100% 100%,
+      0 100%
+    );
+}
+
+
+/* =========================================================
+   BOTTOM RIGHT
+========================================================= */
+
+.frame-corner-br {
+  right: 0;
+
+  bottom: 0;
+
+  border-right: 2px solid var(--pink);
+
+  border-bottom: 1px solid rgba(255, 255, 255, .55);
+
+  clip-path:
+    polygon(
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 calc(100% - 2px),
+      calc(100% - 7px) calc(100% - 2px),
+      calc(100% - 2px) calc(100% - 7px),
+      calc(100% - 2px) 0
+    );
+}
+
+
+/* =========================================================
+   ADDITIONAL LIMBUS FRAME MARKS
+========================================================= */
+
+.profile-image .frame-corner-tl::after,
+.profile-image .frame-corner-tr::after,
+.profile-image .frame-corner-bl::after,
+.profile-image .frame-corner-br::after {
+  content: "";
+
+  position: absolute;
+
+  width: 7px;
+
+  height: 1px;
+
+  background: rgba(255, 255, 255, .7);
+
+  opacity: .7;
+}
+
+
+/* Top left marker */
+
+.frame-corner-tl::after {
+  left: 7px;
+
+  top: 7px;
+
+  transform: rotate(-45deg);
+}
+
+
+/* Top right marker */
+
+.frame-corner-tr::after {
+  right: 7px;
+
+  top: 7px;
+
+  transform: rotate(45deg);
+}
+
+
+/* Bottom left marker */
+
+.frame-corner-bl::after {
+  left: 7px;
+
+  bottom: 7px;
+
+  transform: rotate(45deg);
+}
+
+
+/* Bottom right marker */
+
+.frame-corner-br::after {
+  right: 7px;
+
+  bottom: 7px;
+
+  transform: rotate(-45deg);
+}
+
+
+/* =========================================================
+   DIAGONAL TECHNICAL LINES
+========================================================= */
+
+.portrait-shell::before {
+  content: "";
+
+  position: absolute;
+
+  width: 75%;
+
+  height: 1px;
+
+  top: 5%;
+
+  left: -12%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, .30),
+      rgba(255, 0, 111, .65),
+      transparent
+    );
+
+  transform: rotate(-12deg);
+
+  opacity: .6;
+
+  pointer-events: none;
+
+  z-index: 20;
+}
+
+.portrait-shell::after {
+  content: "";
+
+  position: absolute;
+
+  width: 55%;
+
+  height: 1px;
+
+  bottom: 5%;
+
+  right: -8%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 0, 111, .55),
+      rgba(255, 255, 255, .22),
+      transparent
+    );
+
+  transform: rotate(-12deg);
+
+  opacity: .5;
+
+  pointer-events: none;
+
+  z-index: 20;
+}
+
+
+/* =========================================================
+   DIAGONAL WATER STREAMS
+========================================================= */
+
+.portrait-liquid-edge {
+  position: absolute;
+
+  pointer-events: none;
+
+  z-index: 10;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      115deg,
+      transparent 0%,
+      rgba(255, 0, 111, 0.01) 10%,
+      rgba(255, 0, 111, 0.06) 24%,
+      rgba(255, 0, 111, 0.30) 43%,
+      rgba(255, 0, 111, 0.10) 63%,
+      rgba(255, 0, 111, 0.02) 82%,
+      transparent 100%
+    );
+
+  filter: blur(8px);
+
+  mix-blend-mode: screen;
+
+  will-change: transform;
+}
+
+.portrait-liquid-edge-1 {
+  width: 140%;
+
+  height: 12px;
+
+  left: -27%;
+
+  top: 13%;
+
+  opacity: .42;
+
+  animation:
+    portrait-water-1
+    9s
+    cubic-bezier(.37, 0, .63, 1)
+    infinite;
+}
+
+@keyframes portrait-water-1 {
+  0%,
+  100% {
+    transform:
+      translate3d(-6%, 0, 0)
+      rotate(-16deg)
+      skewX(-12deg)
+      scaleY(1);
+  }
+
+  25% {
+    transform:
+      translate3d(2%, -6px, 0)
+      rotate(-9deg)
+      skewX(5deg)
+      scaleY(1.65);
+  }
+
+  50% {
+    transform:
+      translate3d(11%, 3px, 0)
+      rotate(-20deg)
+      skewX(-8deg)
+      scaleY(.65);
+  }
+
+  75% {
+    transform:
+      translate3d(4%, -3px, 0)
+      rotate(-11deg)
+      skewX(7deg)
+      scaleY(1.35);
+  }
+}
+
+.portrait-liquid-edge-2 {
+  width: 145%;
+
+  height: 11px;
+
+  right: -32%;
+
+  top: 50%;
+
+  opacity: .32;
+
+  animation:
+    portrait-water-2
+    11s
+    cubic-bezier(.37, 0, .63, 1)
+    infinite;
+}
+
+@keyframes portrait-water-2 {
+  0%,
+  100% {
+    transform:
+      translate3d(5%, 0, 0)
+      rotate(12deg)
+      skewX(12deg)
+      scaleY(1);
+  }
+
+  30% {
+    transform:
+      translate3d(-3%, -6px, 0)
+      rotate(5deg)
+      skewX(-8deg)
+      scaleY(1.75);
+  }
+
+  60% {
+    transform:
+      translate3d(-13%, 5px, 0)
+      rotate(18deg)
+      skewX(6deg)
+      scaleY(.55);
+  }
+
+  80% {
+    transform:
+      translate3d(-5%, -2px, 0)
+      rotate(8deg)
+      skewX(-4deg)
+      scaleY(1.25);
+  }
+}
+
+.portrait-liquid-edge-3 {
+  width: 130%;
+
+  height: 13px;
+
+  left: -12%;
+
+  bottom: 4%;
+
+  opacity: .25;
+
+  animation:
+    portrait-water-3
+    12s
+    cubic-bezier(.37, 0, .63, 1)
+    infinite;
+}
+
+@keyframes portrait-water-3 {
+  0%,
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(-11deg)
+      skewX(-14deg)
+      scaleY(1);
+  }
+
+  30% {
+    transform:
+      translate3d(5%, -4px, 0)
+      rotate(-17deg)
+      skewX(6deg)
+      scaleY(1.5);
+  }
+
+  60% {
+    transform:
+      translate3d(12%, 3px, 0)
+      rotate(-5deg)
+      skewX(-7deg)
+      scaleY(.7);
+  }
+
+  80% {
+    transform:
+      translate3d(6%, -2px, 0)
+      rotate(-13deg)
+      skewX(4deg)
+      scaleY(1.2);
+  }
+}
+
+
+/* =========================================================
+   PORTRAIT IMAGE
+========================================================= */
+
+.profile-image img {
+  position: relative;
+
+  z-index: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  filter:
+    grayscale(100%)
+    contrast(1.18);
+
+  transform: scale(1.005);
+
+  transition:
+    filter .7s ease,
+    transform .7s ease;
+}
+
+
+/* =========================================================
+   MAGENTA ATMOSPHERE
+========================================================= */
+
+.profile-magenta-light {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse 60% 40% at 18% 42%,
+      rgba(255, 0, 111, .16),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse 50% 35% at 88% 68%,
+      rgba(255, 0, 111, .07),
+      transparent 48%
+    ),
+    linear-gradient(
+      110deg,
+      rgba(255, 0, 111, .07),
+      transparent 45%,
+      rgba(157, 0, 255, .04)
+    );
+
+  mix-blend-mode: screen;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   DARK GRADIENT
+========================================================= */
+
+.profile-dark-gradient {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, .94),
+      rgba(0, 0, 0, .18) 48%,
+      transparent 76%
+    );
+
+  z-index: 3;
+}
+
+
+/* =========================================================
+   SCAN
+========================================================= */
+
+.profile-scan {
+  position: absolute;
+
+  left: 0;
+
+  right: 0;
+
+  top: 20%;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 0, 111, .5),
+      transparent
+    );
+
+  box-shadow:
+    0 0 14px rgba(255, 0, 111, .3);
+
+  opacity: .22;
+
+  pointer-events: none;
+
+  z-index: 11;
+
+  animation:
+    scan-flow
+    8s
+    ease-in-out
+    infinite;
+}
+
+@keyframes scan-flow {
+  0%,
+  100% {
+    transform: translateY(-30px);
+
+    opacity: 0;
+  }
+
+  50% {
+    transform: translateY(180px);
+
+    opacity: .4;
+  }
+}
+
+
+/* =========================================================
+   PROFILE INFORMATION
+========================================================= */
+
+.profile-info {
+  position: absolute;
+
+  left: 20px;
+
+  right: 20px;
+
+  bottom: 20px;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  z-index: 15;
+}
+
+.profile-index {
+  margin: 0;
+
+  color: var(--pink);
+
+  font-family: var(--font-mono);
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  letter-spacing: .20em;
+}
+
+.profile-name {
+  margin: 5px 0 0;
+
+  color: #f2f2f2;
+
+  font-family: var(--font-display);
+
+  font-size:
+    clamp(20px, 3vw, 30px);
+
+  font-weight: 600;
+
+  line-height: .9;
+
+  letter-spacing: -.025em;
+
+  text-transform: uppercase;
+}
+
+.profile-role {
+  margin: 7px 0 0;
+
+  color: #999;
+
+  font-family: var(--font-mono);
+
+  font-size: 9px;
+
+  font-weight: 400;
+
+  letter-spacing: .15em;
+
+  text-transform: uppercase;
+}
+
+.profile-status {
+  width: 7px;
+
+  height: 7px;
+
+  flex-shrink: 0;
+
+  background: var(--pink);
+
+  box-shadow:
+    0 0 7px var(--pink);
+}
+
+
+/* =========================================================
+   FLOW NUMBERS
+========================================================= */
+
+.flow-numbers {
+  position: absolute;
+
+  inset: -18% -20%;
+
+  overflow: visible;
+
+  pointer-events: none;
+
+  z-index: -2;
+}
+
+.flow-number {
+  position: absolute;
+
+  display: block;
+
+  font-family: var(--font-display);
+
+  font-weight: 500;
+
+  line-height: .75;
+
+  letter-spacing: -.08em;
+
+  color: transparent;
+
+  -webkit-text-stroke:
+    1px rgba(255, 0, 111, .30);
+
+  text-shadow:
+    0 0 20px rgba(255, 0, 111, .08);
+
+  user-select: none;
+
+  white-space: nowrap;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+.flow-number:nth-child(4n) {
+  color:
+    rgba(255, 0, 111, .03);
+
+  -webkit-text-stroke:
+    1px rgba(255, 0, 111, .22);
+}
+
+.flow-number:nth-child(5n) {
+  -webkit-text-stroke:
+    1px rgba(255, 0, 111, .17);
+}
+
+
+/* =========================================================
+   LIQUID PARTICLES
+========================================================= */
+
+.liquid-particle {
+  position: absolute;
+
+  width: 3px;
+
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: var(--pink);
+
+  box-shadow:
+    0 0 7px var(--pink),
+    0 0 15px rgba(255, 0, 111, .4);
+
+  pointer-events: none;
+
+  z-index: 12;
+
+  animation:
+    particle-liquid
+    6s
+    ease-in-out
+    infinite;
+}
+
+.liquid-particle-1 {
+  left: 0%;
+
+  top: 22%;
+}
+
+.liquid-particle-2 {
+  right: 2%;
+
+  top: 31%;
+
+  animation-delay: -1s;
+}
+
+.liquid-particle-3 {
+  left: 5%;
+
+  top: 58%;
+
+  animation-delay: -2s;
+}
+
+.liquid-particle-4 {
+  right: 8%;
+
+  top: 69%;
+
+  animation-delay: -3s;
+}
+
+.liquid-particle-5 {
+  left: 43%;
+
+  top: 4%;
+
+  animation-delay: -1.5s;
+}
+
+.liquid-particle-6 {
+  right: 23%;
+
+  bottom: 2%;
+
+  animation-delay: -2.5s;
+}
+
+@keyframes particle-liquid {
+  0%,
+  100% {
+    opacity: .12;
+
+    transform:
+      translate3d(0, 0, 0)
+      scale(.6);
+  }
+
+  50% {
+    opacity: .8;
+
+    transform:
+      translate3d(8px, -14px, 0)
+      scale(1.35);
+  }
+}
+
+
+/* =========================================================
+   SIDE NUMBERS
+========================================================= */
+
+.flow-side-number {
+  position: absolute;
+
+  font-family: var(--font-display);
+
+  font-weight: 500;
+
+  line-height: .7;
+
+  color: transparent;
+
+  -webkit-text-stroke:
+    1px rgba(255, 0, 111, .27);
+
+  pointer-events: none;
+
+  z-index: 6;
+
+  opacity: .52;
+
+  user-select: none;
+}
+
+.flow-side-number-1 {
+  right: -12%;
+
+  top: 11%;
+
+  font-size: 65px;
+
+  transform: rotate(12deg);
+}
+
+.flow-side-number-2 {
+  left: -13%;
+
+  top: 47%;
+
+  font-size: 78px;
+
+  transform: rotate(-14deg);
+}
+
+.flow-side-number-3 {
+  right: -9%;
+
+  bottom: 8%;
+
+  font-size: 56px;
+
+  transform: rotate(8deg);
+}
+
+
+/* =========================================================
+   HOVER — PORTRAIT
+========================================================= */
+
+.profile-image:hover {
+  border-color:
+    rgba(255, 0, 111, 0.45);
+
+  box-shadow:
+    0 0 0 1px rgba(255, 0, 111, 0.10),
+    0 20px 65px rgba(0, 0, 0, 0.72);
+}
+
+.profile-image:hover img {
+  transform: scale(1.018);
+
+  filter:
+    grayscale(100%)
+    contrast(1.22);
+}
+
+.profile-image:hover::before {
+  border-color:
+    rgba(255, 0, 111, 0.38);
+}
+
+
+/* =========================================================
+   MOBILE — PROFILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .profile-flow {
+    max-width: 380px;
+  }
+
+  .flow-numbers {
+    inset: -12% -12%;
+  }
+
+  .flow-number {
+    -webkit-text-stroke-width: 1px;
+  }
+
+  .flow-side-number {
+    opacity: .38;
+  }
+
+  .flow-side-number-1 {
+    right: -4%;
+
+    font-size: 45px;
+  }
+
+  .flow-side-number-2 {
+    left: -4%;
+
+    font-size: 54px;
+  }
+
+  .flow-side-number-3 {
+    right: -3%;
+
+    font-size: 40px;
+  }
+
+  .portrait-shell {
+    padding: 10px;
+  }
+
+  .portrait-liquid-edge {
+    filter: blur(6px);
+  }
+
+  .profile-image {
+    --corner-size: 20px;
+  }
+
+  .profile-image::before {
+    inset: 5px;
+  }
+
+  .profile-image::after {
+    opacity: .22;
+  }
+
+  .profile-info {
+    left: 15px;
+
+    right: 15px;
+
+    bottom: 15px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: .001ms !important;
+
+    scroll-behavior: auto !important;
+  }
+}
