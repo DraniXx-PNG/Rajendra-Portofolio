@@ -44,6 +44,12 @@ export const projects = [
       "A clean, modular and game-ready locker asset integrated into the school environment.",
 
     // =====================================================
+    // PROJECT LINK
+    // =====================================================
+
+    link: "https://asakanaa.itch.io/a-game-about-surviving-your-spaceship",
+
+    // =====================================================
     // IMAGES
     // =====================================================
 
@@ -58,7 +64,7 @@ export const projects = [
   },
 
   // =======================================================
-  // 02 — FLOWSTATE
+  // 02 — KETURON
   // =======================================================
 
   {
@@ -67,6 +73,7 @@ export const projects = [
     number: "02",
 
     title: "Keturon",
+    status: "IN DEVELOPMENT",
     category: "GAME DEVELOPMENT",
     type: "dev",
 
@@ -101,6 +108,12 @@ export const projects = [
 
     result:
       "A movement loop where skilled chaining is directly rewarded and clearly readable.",
+
+    // =====================================================
+    // PROJECT LINK
+    // =====================================================
+
+    link: "https://drive.google.com/drive/folders/1AN6rwpOE8jn7UVfjECzXh2-TQpSyopLl",
 
     // =====================================================
     // IMAGES

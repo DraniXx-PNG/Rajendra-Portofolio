@@ -7,7 +7,10 @@ export default function ProjectCard({ project, index }) {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, delay: (index % 3) * 0.06 }}
+      transition={{
+        duration: 0.5,
+        delay: (index % 3) * 0.06,
+      }}
       className="
         group
         relative
@@ -21,6 +24,7 @@ export default function ProjectCard({ project, index }) {
         hover:shadow-[0_0_25px_rgba(255,0,111,0.08)]
       "
     >
+
       {/* IMAGE */}
       <div className="relative aspect-[16/10] overflow-hidden">
 
@@ -53,11 +57,13 @@ export default function ProjectCard({ project, index }) {
         >
           {project.number}
         </span>
+
       </div>
 
       {/* CONTENT */}
       <div className="border-t border-white/10 p-5">
 
+        {/* TITLE + CATEGORY */}
         <div className="flex items-start justify-between gap-3">
 
           <h3
@@ -71,6 +77,12 @@ export default function ProjectCard({ project, index }) {
             "
           >
             {project.title}
+
+            {project.status && (
+              <span className="block">
+                ({project.status})
+              </span>
+            )}
           </h3>
 
           <span
@@ -88,7 +100,6 @@ export default function ProjectCard({ project, index }) {
         </div>
 
         {/* TAG */}
-
         <div className="mt-4 flex flex-wrap gap-3">
 
           {project.tags.map((tag) => (
@@ -108,7 +119,6 @@ export default function ProjectCard({ project, index }) {
         </div>
 
         {/* OVERVIEW */}
-
         <p
           className="
             mt-5
@@ -123,6 +133,43 @@ export default function ProjectCard({ project, index }) {
         >
           {project.overview}
         </p>
+
+        {/* VIEW PROJECT */}
+        {project.link && (
+          <div className="mt-5">
+
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                inline-flex
+                items-center
+                gap-2
+                font-mono-label
+                text-[10px]
+                tracking-[0.2em]
+                text-ink-secondary
+                transition-colors
+                hover:text-ego-magenta
+              "
+            >
+              VIEW PROJECT
+
+              <span
+                className="
+                  transition-transform
+                  duration-300
+                  group-hover:translate-x-1
+                "
+              >
+                →
+              </span>
+
+            </a>
+
+          </div>
+        )}
 
       </div>
     </motion.div>
